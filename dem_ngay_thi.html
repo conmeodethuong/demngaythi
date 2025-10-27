@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đếm Ngày Thi Đại Học & ĐGNL</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      text-align: center;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #0a3d62;
+      margin-bottom: 10px;
+      font-size: 32px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    #clock {
+      font-size: 22px;
+      color: #1e3799;
+      margin-bottom: 25px;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 20px;
+      border-radius: 30px;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .countdown {
+      background: white;
+      border-radius: 15px;
+      padding: 20px 40px;
+      margin: 15px;
+      width: 300px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .countdown:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .title {
+      font-weight: 600;
+      color: #34495e;
+      font-size: 18px;
+    }
+
+    .days {
+      font-size: 42px;
+      color: #e55039;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #2c2c54;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 10px 25px;
+      border-radius: 20px;
+    }
+
+    .heart {
+      color: #eb2f06;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="fade-in">⏳ Đếm Ngược Đến Ngày Thi ⏳</h1>
+  <div id="clock" class="fade-in">Đang tải thời gian...</div>
+
+  <div class="countdown fade-in">
+    <div class="title">Đánh giá năng lực - Lần 1 (29/03/2026)</div>
+    <div id="dgnl1" class="days">...</div>
+  </div>
+
+  <div class="countdown fade-in">
+    <div class="title">Đánh giá năng lực - Lần 2 (25/05/2026)</div>
+    <div id="dgnl2" class="days">...</div>
+  </div>
+
+  <div class="countdown fade-in">
+    <div class="title">Kỳ thi Đại học (10/06/2026)</div>
+    <div id="daihoc" class="days">...</div>
+  </div>
+
+  <footer class="fade-in">💪 Cố gắng từng ngày — Thành công đang đợi bạn <span class="heart">❤</span></footer>
+
+  <script>
+    // 🕒 Cập nhật đồng hồ thực tại TP.HCM (GMT+7)
+    function updateClock() {
+      const now = new Date();
+      const options = {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      };
+      const timeString = now.toLocaleTimeString("vi-VN", options);
+      const dateString = now.toLocaleDateString("vi-VN", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: "Asia/Ho_Chi_Minh"
+      });
+      document.getElementById("clock").innerText = `${dateString} | ${timeString}`;
+    }
+
+    // ⏳ Hàm đếm ngược
+    function countdown(targetDate, elementId) {
+      const now = new Date();
+      const target = new Date(targetDate);
+      const diff = target - now;
+      const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      const element = document.getElementById(elementId);
+
+      if (daysLeft > 0) {
+        element.innerText = `${daysLeft} ngày`;
+      } else if (daysLeft === 0) {
+        element.innerText = "🎯 Hôm nay là ngày thi!";
+      } else {
+        element.innerText = "✅ Đã thi xong!";
+      }
+    }
+
+    function updateCountdowns() {
+      countdown("2026-03-29", "dgnl1");
+      countdown("2026-05-25", "dgnl2");
+      countdown("2026-06-10", "daihoc");
+    }
+
+    // Cập nhật thời gian và đếm ngược liên tục
+    updateClock();
+    updateCountdowns();
+    setInterval(updateClock, 1000);
+    setInterval(updateCountdowns, 1000 * 60 * 30); // cập nhật mỗi 30 phút
+  </script>
+
+</body>
+</html>
